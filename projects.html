@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akmaral Projects</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+    *{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth;}
+
+    body{
+      font-family:'Montserrat',sans-serif;
+      background:#e6b6a8;
+      color:#4a1717;
+      opacity:0;
+      transform:translateY(20px);
+      transition:.4s ease;
+    }
+
+    body.fade-in{opacity:1;transform:translateY(0);}
+    body.fade-out{opacity:0;transform:translateY(-20px);}
+
+    .page{
+      max-width:1280px;
+      margin:0 auto;
+      min-height:100vh;
+      background:#fff7f1;
+      box-shadow:0 30px 80px rgba(74,23,23,.22);
+    }
+
+    header{
+      background:linear-gradient(135deg,#641616,#862525);
+      color:white;
+      padding:38px 60px 85px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:70px;
+    }
+
+    .logo{
+      font-size:20px;
+      letter-spacing:7px;
+      color:#f0a05d;
+    }
+
+    nav ul{
+      display:flex;
+      gap:42px;
+      list-style:none;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      font-size:13px;
+      letter-spacing:1px;
+      position:relative;
+    }
+
+    nav a::after{
+      content:"";
+      position:absolute;
+      left:0;
+      bottom:-8px;
+      width:0;
+      height:1px;
+      background:#f0a05d;
+      transition:.35s;
+    }
+
+    nav a:hover::after{width:100%;}
+
+    .hero h1{
+      font-family:'Playfair Display',serif;
+      font-size:clamp(55px,10vw,130px);
+      line-height:.9;
+      letter-spacing:7px;
+      color:#fff8f0;
+    }
+
+    .hero p{
+      max-width:530px;
+      margin-top:28px;
+      line-height:1.7;
+      color:#f7ddd3;
+    }
+
+    .back-btn{
+      display:inline-block;
+      margin-top:30px;
+      background:#e98b55;
+      color:white;
+      text-decoration:none;
+      padding:12px 28px;
+      border-radius:4px;
+      font-size:12px;
+      letter-spacing:1px;
+      transition:.3s;
+    }
+
+    .back-btn:hover{
+      background:white;
+      color:#641616;
+      transform:translateY(-4px);
+    }
+
+    .gallery-section{
+      padding:60px;
+      border:6px solid #e6b6a8;
+    }
+
+    .gallery-title{
+      font-family:'Playfair Display',serif;
+      font-size:58px;
+      color:#641616;
+      margin-bottom:35px;
+    }
+
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:24px;
+    }
+
+    .card{
+      background:#f6e6dc;
+      padding:14px;
+      border-radius:18px;
+      overflow:hidden;
+      position:relative;
+      transition:.45s cubic-bezier(.2,.7,.2,1);
+      cursor:pointer;
+    }
+
+    .card:hover{
+      transform:translateY(-12px) scale(1.02);
+      box-shadow:0 25px 45px rgba(100,22,22,.18);
+    }
+
+    .card img{
+      width:100%;
+      height:280px;
+      object-fit:cover;
+      border-radius:14px;
+      display:block;
+      transition:.6s;
+    }
+
+    .card:hover img{
+      transform:scale(1.08);
+      filter:brightness(.75);
+    }
+
+    .card h3{
+      margin-top:15px;
+      font-size:17px;
+      letter-spacing:.5px;
+      color:#641616;
+    }
+
+    .card p{
+      margin-top:7px;
+      font-size:13px;
+      line-height:1.5;
+      color:#774141;
+    }
+
+    .overlay{
+      position:absolute;
+      inset:14px 14px 88px 14px;
+      border-radius:14px;
+      background:rgba(100,22,22,.72);
+      display:grid;
+      place-items:center;
+      color:white;
+      opacity:0;
+      transition:.4s;
+      letter-spacing:2px;
+      font-size:13px;
+    }
+
+    .card:hover .overlay{opacity:1;}
+
+    .lightbox{
+      position:fixed;
+      inset:0;
+      background:rgba(22,10,10,.9);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:35px;
+      z-index:999;
+    }
+
+    .lightbox.active{display:flex;}
+
+    .lightbox img{
+      max-width:90vw;
+      max-height:86vh;
+      border-radius:12px;
+      box-shadow:0 30px 70px rgba(0,0,0,.5);
+    }
+
+    .close{
+      position:absolute;
+      top:24px;
+      right:38px;
+      color:white;
+      font-size:44px;
+      cursor:pointer;
+    }
+
+    footer{
+      background:#641616;
+      color:#f7ddd3;
+      text-align:center;
+      padding:28px;
+      font-size:14px;
+    }
+
+    @media(max-width:900px){
+      header{padding:32px 25px 70px;}
+      nav ul{display:none;}
+      .gallery-section{padding:35px 22px;}
+      .gallery{grid-template-columns:1fr;}
+      .card img{height:260px;}
+      .gallery-title{font-size:42px;}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page">
+    <header>
+      <nav>
+        <div class="logo">АКМАРАЛ</div>
+        <ul>
+          <li><a href="index.html">HOME</a></li>
+          <li><a href="index.html#about">ABOUT</a></li>
+          <li><a href="projects.html">PROJECTS</a></li>
+          <li><a href="index.html#skills">SKILLS</a></li>
+          <li><a href="index.html#contact">CONTACT</a></li>
+        </ul>
+      </nav>
+
+      <div class="hero">
+        <h1>MY PROJECTS</h1>
+        <p>Миний хийсэн poster, branding, pattern, logo болон visual design ажлуудын цуглуулга.</p>
+        <a href="index.html" class="back-btn">← BACK TO HOME</a>
+      </div>
+    </header>
+
+    <section class="gallery-section">
+      <h2 class="gallery-title">SELECTED WORKS</h2>
+
+      <div class="gallery">
+        <div class="card">
+          <img src="project1.jpg" alt="Project 1">
+          <div class="overlay">CLICK TO VIEW</div>
+          <h3>Abstract Poster</h3>
+          <p>Modern abstract poster design with warm autumn colors.</p>
+        </div>
+
+        <div class="card">
+          <img src="project2.jpg" alt="Project 2">
+          <div class="overlay">CLICK TO VIEW</div>
+          <h3>Traditional Pattern</h3>
+          <p>Pattern design inspired by traditional decorative elements.</p>
+        </div>
+
+        <div class="card">
+          <img src="project3.jpg" alt="Project 3">
+          <div class="overlay">CLICK TO VIEW</div>
+          <h3>Women’s Day Poster</h3>
+          <p>Soft, cute and elegant poster for social media campaign.</p>
+        </div>
+
+        <div class="card">
+          <img src="project4.jpg" alt="Project 4">
+          <div class="overlay">CLICK TO VIEW</div>
+          <h3>Logo Design</h3>
+          <p>Minimal identity and brand logo exploration.</p>
+        </div>
+
+        <div class="card">
+          <img src="project5.jpg" alt="Project 5">
+          <div class="overlay">CLICK TO VIEW</div>
+          <h3>Line Art Collection</h3>
+          <p>Clean line illustration with simple visual storytelling.</p>
+        </div>
+
+        <div class="card">
+          <img src="project6.png" alt="Project 6">
+          <div class="overlay">CLICK TO VIEW</div>
+          <h3>Creative Layout</h3>
+          <p>Experimental layout design with minimal cute style.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>© 2026 Акмарал. All rights reserved.</footer>
+  </div>
+
+  <div class="lightbox">
+    <span class="close">×</span>
+    <img src="" alt="Project preview">
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.body.classList.add("fade-in");
+
+      document.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", function(e) {
+          if (this.href.includes(".html")) {
+            e.preventDefault();
+            document.body.classList.remove("fade-in");
+            document.body.classList.add("fade-out");
+
+            setTimeout(() => {
+              window.location.href = this.href;
+            }, 400);
+          }
+        });
+      });
+    });
+
+    const lightbox = document.querySelector('.lightbox');
+    const lightboxImg = document.querySelector('.lightbox img');
+
+    document.querySelectorAll('.card img').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightbox.classList.add('active');
+      });
+    });
+
+    document.querySelector('.close').addEventListener('click', () => {
+      lightbox.classList.remove('active');
+    });
+
+    lightbox.addEventListener('click', e => {
+      if(e.target === lightbox){
+        lightbox.classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>
